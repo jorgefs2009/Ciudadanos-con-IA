@@ -1,0 +1,604 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudadanos con IA - Salas & Flores | Portafolio Pro</title>
+    
+    <!-- METADATOS SEO Y SOCIAL MEDIA -->
+    <meta name="description" content="Portafolio profesional Ciudadanos con IA - Ingeniería de Software - Alexis Salas & Jorge Flores. UVM Coyoacán.">
+    <meta name="keywords" content="Software, Alexis Salas, Jorge Flores, UVM, Ciudadanos con IA, Portafolio, Web Development">
+    <meta property="og:title" content="Ciudadanos con IA - Salas & Flores | Portafolio Pro">
+    <meta property="og:description" content="Explora nuestros proyectos de ingeniería y desarrollo fullstack enfocados en el impacto de la IA.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO --- */
+        :root {
+            --neon-primary: #fbff00;
+            --neon-glow: rgba(251, 255, 0, 0.5);
+            --bg-deep: #050505;
+            --bg-panel: #0f0f0f;
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
+            --accent-border: rgba(251, 255, 0, 0.15);
+        }
+
+        /* --- RESET Y BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* FONDO DINÁMICO */
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(var(--accent-border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--accent-border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            opacity: 0.3;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--accent-border);
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--neon-primary);
+            text-shadow: 0 0 8px var(--neon-primary);
+        }
+
+        /* --- MENSAJE DE BIENVENIDA --- */
+        .welcome-hero {
+            height: 45vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        #welcome-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            background: linear-gradient(180deg, #fff 0%, var(--neon-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MARQUESINA --- */
+        .ticker {
+            background: var(--neon-primary);
+            color: #000;
+            padding: 10px 0;
+            font-weight: 900;
+            text-transform: uppercase;
+            overflow: hidden;
+            white-space: nowrap;
+            box-shadow: 0 0 30px var(--neon-glow);
+        }
+
+        .ticker-wrap {
+            display: inline-block;
+            animation: scroll 25s linear infinite;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        /* CARDS DE EQUIPO */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--accent-border);
+            border-radius: 20px;
+            padding: 35px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            border-color: var(--neon-primary);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.6);
+        }
+
+        .card-header {
+            font-size: 0.7rem;
+            color: var(--neon-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 { font-size: 1.8rem; margin-bottom: 8px; }
+        .card p { color: var(--text-dim); font-size: 0.9rem; }
+
+        /* --- SECCIÓN GALERÍA --- */
+        .section-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-header h3 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--neon-primary);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #111;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--accent-border);
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--neon-primary);
+            box-shadow: 0 0 25px var(--neon-glow);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- VENTANA MODAL --- */
+        #modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.97);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        #modal img {
+            max-width: 90%;
+            max-height: 85%;
+            border: 2px solid var(--neon-primary);
+            border-radius: 12px;
+            box-shadow: 0 0 50px var(--neon-glow);
+        }
+
+        /* --- BOTONES DE ACCIÓN --- */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid var(--neon-primary);
+            color: var(--neon-primary);
+            padding: 16px 35px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--neon-primary);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-glow);
+        }
+
+        footer {
+            margin-top: 100px;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid var(--accent-border);
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            #welcome-text { font-size: 2.2rem; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+
+        /* --- ESTILOS COMPLEMENTARIOS --- */
+        .skills-section {
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .skill-badge {
+            background: rgba(251, 255, 0, 0.05);
+            border: 1px solid var(--accent-border);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .skill-badge:hover {
+            background: var(--neon-primary);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 100px auto;
+            background: var(--bg-panel);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--accent-border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--neon-primary);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid var(--accent-border);
+            padding: 12px;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--neon-primary);
+        }
+
+        .social-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1500;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--neon-primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px var(--neon-glow);
+            text-decoration: none;
+            color: #000;
+            font-weight: 900;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#equipo">Desarrolladores</a>
+        <a href="#skills">Skills</a>
+        <a href="#galeria">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+        <a href="javascript:void(0)" onclick="location.reload()">Reiniciar Sistema</a>
+    </nav>
+
+    <header class="welcome-hero" id="inicio">
+        <div id="dynamic-welcome">
+            <!-- Inyectado por JS -->
+        </div>
+        <p style="color: var(--neon-primary); font-weight: bold; letter-spacing: 8px; margin-top: 15px;">CIUDADANOS CON IA 2024</p>
+    </header>
+
+    <div class="ticker">
+        <div class="ticker-wrap">
+            CIUDADANOS CON IA • SALAS URIBE SERGIO ALEXIS • JORGE LUIS FLORES • PROF. LUIS MIGUEL VIDAL • UVM COYOACÁN • INGENIERÍA DE SOFTWARE • INTELIGENCIA ARTIFICIAL • CLEAN CODE • REACT • HTML5 • CSS3 • CIUDADANOS CON IA • SALAS URIBE SERGIO ALEXIS • JORGE LUIS FLORES • PROF. LUIS MIGUEL VIDAL • 
+        </div>
+    </div>
+
+    <main class="container">
+        
+        <!-- SECCIÓN EQUIPO -->
+        <div class="team-grid" id="equipo">
+            <div class="card">
+                <div class="card-header">Desarrollador 01</div>
+                <h2>Alexis Salas Uribe</h2>
+                <p>Especialista en lógica de programación e integración de modelos de IA en sistemas escalables.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Desarrollador 02</div>
+                <h2>Jorge Luis Flores</h2>
+                <p>Experto en diseño de interfaces inteligentes y optimización de interacción humano-IA.</p>
+            </div>
+
+            <div class="card" style="border-style: dashed; opacity: 0.8;">
+                <div class="card-header">Docente / Guía</div>
+                <h2>Luis Miguel Vidal</h2>
+                <p>Supervisor académico del proyecto y experto en metodologías avanzadas de software.</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN SKILLS -->
+        <section class="skills-section" id="skills">
+            <div class="section-header">
+                <h3>Ecosistema Tecnológico</h3>
+            </div>
+            <div class="skills-container">
+                <div class="skill-badge">JavaScript ES6+</div>
+                <div class="skill-badge">Prompt Engineering</div>
+                <div class="skill-badge">React.js</div>
+                <div class="skill-badge">Node.js</div>
+                <div class="skill-badge">Python (AI/ML)</div>
+                <div class="skill-badge">Git / GitHub</div>
+                <div class="skill-badge">SQL / NoSQL</div>
+                <div class="skill-badge">Clean Architecture</div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN GALERÍA -->
+        <section id="galeria">
+            <div class="section-header">
+                <h3>Repositorio Ciudadanos con IA</h3>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-item" onclick="openModal('prg.jpg')">
+                    <img src="prg.jpg" alt="Lógica de Programación">
+                </div>
+                <div class="gallery-item" onclick="openModal('prg2.jpg')">
+                    <img src="prg2.jpg" alt="Interfaz de Desarrollo">
+                </div>
+                <div class="gallery-item" onclick="openModal('prg3.jpg')">
+                    <img src="prg3.jpg" alt="Estructura de Datos">
+                </div>
+                <div class="gallery-item" onclick="openModal('prg4.jpg')">
+                    <img src="prg4.jpg" alt="Lenguajes Modernos">
+                </div>
+                <div class="gallery-item" onclick="openModal('prg5.jpg')">
+                    <img src="prg5.jpg" alt="Enfoque Fullstack">
+                </div>
+                <div class="gallery-item" onclick="openModal('prg6.jpg')">
+                    <img src="prg6.jpg" alt="Arquitectura de Software">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto">
+            <div class="contact-form">
+                <div class="section-header">
+                    <h3>Contactar al Equipo</h3>
+                </div>
+                <form id="dev-form" onsubmit="event.preventDefault(); showConfirmation();">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" placeholder="dev@ejemplo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mensaje</label>
+                        <textarea rows="4" placeholder="¿Cómo podemos potenciar tu proyecto con IA?"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Enviar Propuesta</button>
+                </form>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button class="btn" id="overload-btn">Sobrecargar Interfaz</button>
+            <button class="btn" style="border-color: #333; color: #555; pointer-events: none;">Clicks: <span id="click-count">0</span></button>
+        </div>
+
+    </main>
+
+    <!-- BOTÓN FLOTANTE -->
+    <div class="social-float">
+        <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn">in</a>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal" onclick="closeModal()">
+        <img id="modal-img" src="" alt="Vista Expandida">
+    </div>
+
+    <footer>
+        <p><strong>UVM COYOACÁN</strong> - Ingeniería de Software</p>
+        <p>Desarrollo Colaborativo: Ciudadanos con IA (Salas & Flores)</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; opacity: 0.5;">&copy; 2024 Todos los derechos reservados</p>
+    </footer>
+
+    <script>
+        /**
+         * 1. MENSAJE DE BIENVENIDA DINÁMICO
+         */
+        function initWelcome() {
+            const container = document.getElementById('dynamic-welcome');
+            const h1 = document.createElement('h1');
+            h1.id = 'welcome-text';
+            
+            const hours = new Date().getHours();
+            let text = "";
+            
+            if (hours < 12) text = "Buenos Días, Ciudadanos";
+            else if (hours < 19) text = "Bienvenidos a IA";
+            else text = "Buenas Noches, Ciudadanos";
+
+            h1.innerText = text;
+            
+            const p = document.createElement('p');
+            p.style.fontSize = '1.2rem';
+            p.style.color = 'var(--text-dim)';
+            p.innerHTML = `Ecosistema <span style="color:var(--neon-primary)">Ciudadanos con IA</span> de <span style="color:white">Alexis</span> y <span style="color:white">Jorge</span>.<br>Bajo la mentoría del Prof. <span style="color:var(--neon-primary)">Luis Miguel Vidal</span>.`;
+            
+            container.appendChild(h1);
+            container.appendChild(p);
+        }
+
+        /**
+         * 2. LÓGICA DE MODAL
+         */
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modal-img');
+
+        function openModal(src) {
+            modal.style.display = 'flex';
+            modalImg.src = src;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        /**
+         * 3. INTERACCIÓN DE SISTEMA
+         */
+        let clicks = 0;
+        const btn = document.getElementById('overload-btn');
+        const counter = document.getElementById('click-count');
+        const ticker = document.querySelector('.ticker-wrap');
+
+        btn.addEventListener('click', () => {
+            clicks++;
+            counter.innerText = clicks;
+            
+            const newSpeed = Math.max(1, 25 - (clicks * 3));
+            ticker.style.animationDuration = newSpeed + 's';
+            
+            document.body.style.filter = 'invert(1)';
+            setTimeout(() => {
+                document.body.style.filter = 'none';
+            }, 50);
+        });
+
+        function showConfirmation() {
+            const form = document.getElementById('dev-form');
+            const originalHTML = form.innerHTML;
+            form.innerHTML = `<h4 style="color:var(--neon-primary); text-align:center;">¡Mensaje Enviado con Éxito!</h4><p style="text-align:center; font-size:0.8rem; margin-top:10px;">El equipo de Ciudadanos con IA responderá pronto.</p>`;
+            setTimeout(() => { form.innerHTML = originalHTML; }, 5000);
+        }
+
+        window.onload = () => {
+            initWelcome();
+            console.log("Sistema Ciudadanos con IA Inicializado.");
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
+
+```
